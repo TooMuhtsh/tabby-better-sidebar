@@ -777,6 +777,20 @@ const fr_FR: Record<string, string> = {
 
     'Some changes may already be saved; check the destination.': 'Certaines modifications peuvent déjà avoir été enregistrées ; vérifiez le dossier de destination.',
 
+    // settingsTab.component.ts — grouped tab bar
+    'Close tab': "Fermer l'onglet",
+    'Close group (all tabs)': 'Fermer le groupe (tous les onglets)',
+    'Enable the plugin tab bar': 'Activer la barre des onglets du plugin',
+    'Applies when tabs are at the top or bottom.': 'S\'applique lorsque les onglets sont en haut ou en bas.',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': 'Activée par défaut ; désactivez-la pour restaurer la barre des onglets native de Tabby.',
+    'Allow dragging tabs between groups': 'Autoriser le déplacement d\'onglets entre groupes',
+    'Off keeps a tab inside its own group.': 'Désactivé, un onglet ne peut être réordonné que dans son groupe.',
+    'On: dropping a tab on another group changes its folder attribution.': 'Activé, déposer un onglet sur un autre groupe change son dossier d\'origine.',
+    // sidebarTree.component.ts — folder color menu
+    'Change the color...': 'Changer la couleur…',
+    'Folder color': 'Couleur du dossier',
+    'Custom color': 'Couleur personnalisée',
+
 }
 
 export default fr_FR

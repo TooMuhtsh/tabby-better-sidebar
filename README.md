@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📁 tabby-better-sidebar
+# 📁 tabby-better-sidebar-mod
 
 **Enhanced connection sidebar for [Tabby](https://tabby.sh)** — pinned
 favourites, live connection status, drag & drop, and a contextual SFTP browser
@@ -8,10 +8,21 @@ living *inside* the sidebar rather than in a separate docked panel.
 
 **English** · [Français](README.fr.md)
 
-[![License: MIT](https://img.shields.io/github/license/TooMuhtsh/tabby-better-sidebar?color=0d9488)](LICENSE)
+[![License: MIT](https://img.shields.io/github/license/Hao-World/tabby-better-sidebar-mod?color=0d9488)](LICENSE)
 [![Part of Better Tabby](https://img.shields.io/badge/part%20of-Better%20Tabby-0d9488)](#-better-tabby-the-plugin-family)
 
 </div>
+
+---
+
+> **Personal fork**
+>
+> This repository is a personal fork of [TooMuhtsh/tabby-better-sidebar](https://github.com/TooMuhtsh/tabby-better-sidebar), maintained by [Hao-World](https://github.com/Hao-World). It is **intended for personal use** and is not an official upstream release.
+>
+> - This fork adds a **folder-grouped tab bar** with Chrome/Termius-inspired styling and buttons to collapse or expand the sidebar. See [Grouped tab bar](#-grouped-tab-bar-this-fork).
+> - The package is published to npm as `tabby-better-sidebar-mod` (current version: `1.1.5`). Install it from Tabby's **Settings → Plugins**, or follow the local installation steps below.
+> - **Do not enable it alongside the original `tabby-better-sidebar`**, as both register the same sidebar and commands.
+> - The upstream MIT license and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) are retained.
 
 ---
 
@@ -34,7 +45,7 @@ plugins that happen to share one settings tab instead of scattering several:
 
 | | Plugin | Adds |
 |---|---|---|
-| 📁 | **tabby-better-sidebar** *(this repo)* | Pinned favourites, live connection status, drag & drop, workspaces, contextual SFTP browser |
+| 📁 | **tabby-better-sidebar-mod** *(this fork)* | Pinned favourites, live connection status, drag & drop, workspaces, contextual SFTP browser |
 | 🔐 | **[tabby-better-vault](https://github.com/TooMuhtsh/tabby-better-vault)** | Automatic vault unlock via your OS keychain |
 
 **Neither plugin requires the other.** Install just this one and it behaves
@@ -46,6 +57,12 @@ between the two repos, no shared code: just a small string contract
 
 ## ✨ The profile tree
 
+- **Collapse / expand the sidebar** from the toolbar button, or collapse it
+  with the chevron beside Profiles / SFTP. The toolbar button remains available
+  while the sidebar is hidden; the grouped tab bar provides the same control
+  when fullscreen hides the native toolbar. The existing **Alt+B** shortcut
+  also works. Visibility is remembered; collapsing preserves the sidebar's
+  width, filter and SFTP view.
 - **Pinned favourites**, for both profiles and folders
 - **Live connection status** per profile, with an optional latency indicator —
   a timed SFTP round trip on the session's own channel, not an ICMP ping, so it
@@ -81,6 +98,59 @@ between the two repos, no shared code: just a small string contract
   short: create and delete folders and profiles, clone a profile, rename, pick
   an icon, attach snippets and notes, share a folder, hide it in the current
   workspace
+
+## 🗂 Grouped tab bar (this fork)
+
+When Tabby's tabs are at the top or bottom, this fork replaces the native tab
+strip with one grouped by the sidebar folder each tab was opened from. With
+tabs on the left or right, Tabby's native vertical strip is kept.
+
+- Each folder gets a **collapsible colored chip** showing its full name. Click
+  it to expand or collapse its tabs.
+- Default OS terminals, Settings and other tabs without a folder appear in a
+  gray **Ungrouped** group, with the same collapse and close controls.
+- The **active tab is raised**, outlined in the folder color and connected to
+  the group line, Chrome-style. Inactive tabs sit lower.
+- A colored line runs under each group, with a small gap between groups and
+  thin separators between inactive tabs.
+- The strip scrolls horizontally with the wheel or trackpad; the scrollbar is
+  hidden to keep the full tab height.
+- The **profile icon stays on the left** and the **close X stays visible on the
+  right**, with fixed spacing and truncated long titles. Group names and tab
+  titles share the same vertical alignment. Tabby's hidden-close-button and
+  pinned-tab settings are respected.
+- **Long-hover a tab** to see its full title below the strip. A small dot in
+  the group color marks activity in an inactive tab.
+- The **close button on a group chip** closes all tabs in that group, keeping
+  Tabby's own close confirmation for each tab.
+- The grouped strip remains available in **macOS fullscreen**, even when the
+  native fullscreen tab bar is hidden. Entering and leaving fullscreen keeps
+  the same grouped view and its tab assignments.
+- Keyboard: <kbd>←</kbd>/<kbd>→</kbd>/<kbd>Home</kbd>/<kbd>End</kbd> move
+  focus across group chips and tabs, <kbd>Enter</kbd>/<kbd>Space</kbd> activates
+  the focused item, and <kbd>Ctrl</kbd>+<kbd>←</kbd>/<kbd>→</kbd> moves a tab
+  inside its group or moves a whole group.
+
+### Folder colors
+
+Right-click a folder in the sidebar → **Manage → Change the color…**. Preset
+colors respond directly to clicks, and a custom color picker is available. The
+folder icon and its tab group use the same color. Folders without a chosen
+color get a stable automatic color based on their position. The color is stored
+on Tabby's profile group, not in this plugin's own settings.
+
+### Dragging
+
+- Drag a tab inside its group to reorder it. By default a tab cannot leave its
+  group.
+- Enable **Settings → Better Sidebar → General → Enable the plugin tab bar →
+  Allow dragging tabs between groups** to drop a tab on another group; its
+  assignment in the tab bar changes without moving the saved profile.
+- Drag a **group chip** to reorder whole groups. That order is remembered per
+  machine and does not change the sidebar's own folder order.
+- The grouped strip is enabled by default. Turn off **Enable the plugin tab
+  bar** in the same settings page to restore native tabs immediately, keeping
+  open sessions. The switch uses the existing `groupTabsByFolder` setting.
 
 ## 🎨 Icons
 
@@ -187,24 +257,43 @@ settings tab. Any other locale falls back to English.
 
 ## 📦 Installation
 
-**Requires Tabby 1.0.231 or newer.** Developed and tested against **Tabby
-1.0.238**, the current stable release.
+**Requires Tabby 1.0.231 or newer** (developed and tested against Tabby 1.0.238).
 
-In Tabby, open **Settings → Plugins**, search for `better-sidebar` and install
-it, then restart Tabby completely.
+The easiest way: open **Settings → Plugins** in Tabby, search for `better-sidebar-mod`, install it, then restart Tabby completely.
 
-<details>
-<summary>With npm directly</summary>
+> **npm:** the grouped tab bar ships from version `1.1.2`. Update the plugin if
+> an older version is installed.
+
+Alternatively, build and install it locally:
+
+1. Build:
 
 ```bash
-# In Tabby's plugin directory: %APPDATA%\tabby\plugins on Windows,
-# ~/.config/tabby/plugins on macOS/Linux
-npm install tabby-better-sidebar
+git clone https://github.com/Hao-World/tabby-better-sidebar-mod
+cd tabby-better-sidebar-mod
+npm install
+npm run build
 ```
 
-Then restart Tabby completely.
+2. Quit Tabby completely. If the original plugin is installed, remove it from the plugin directory first:
 
-</details>
+```bash
+cd "$HOME/Library/Application Support/tabby/plugins"   # macOS
+# Linux: ~/.config/tabby/plugins
+# Windows: %APPDATA%\tabby\plugins
+
+npm uninstall tabby-better-sidebar
+```
+
+3. Install the local folder as a plugin:
+
+```bash
+npm install /path/to/tabby-better-sidebar-mod
+```
+
+`npm install` links the source directory, so after rebuilding with `npm run build` you only need to restart Tabby; no reinstall is required.
+
+4. Restart Tabby completely (reloading the window is not enough).
 
 ## ⚙️ Configuration
 
@@ -212,6 +301,10 @@ Everything lives in **Settings → Better Sidebar** (or **Better Tabby → 📁
 Sidebar** if `tabby-better-vault` is also installed), split into *General*,
 *Features* and *Snippets*. On disk, the settings sit under `sidebarPlus` in
 Tabby's own `config.yaml`.
+
+Use **General → Enable the plugin tab bar** to switch Tab features on or off.
+It is enabled by default; turning it off restores the native Tabby tab bar
+immediately and keeps all open sessions.
 
 <details>
 <summary>Every setting, with its default</summary>
@@ -250,6 +343,8 @@ latency probe, no transfer tracking for a panel nobody is looking at.
 | `hideNativeTransfersMenu` | `true` | Hides Tabby's own transfers menu, which shows the same transfers |
 | `hideImportedSsh` | `false` | Hides the folder Tabby imports from `~/.ssh/config` from the tree and the search. Its servers stay in the recent profiles, the active sessions and Pinned |
 | `workspaceSelectorMode` | `tabs` | Workspace bar as tabs, or as a dropdown list |
+| `groupTabsByFolder` | `true` | Enables the plugin tab bar for top/bottom layouts. Off restores native tabs immediately and keeps open sessions; vertical layouts always use native tabs |
+| `groupTabsCrossGroupDrag` | `false` | Allows dropping a tab on another group, changing its folder attribution. Off, tabs only reorder inside their group |
 | `pingIntervalSeconds` | `0` | Latency probe interval; `0` disables it |
 | `sftpPlacement` | `sidebar` | Where the SFTP view lives: `sidebar`, in place of the profiles, or `right`, a column on the right of the window that the SFTP tab of the sidebar opens and closes. Its width is kept per machine |
 | `sftpAutoRefreshSeconds` | `0` | Re-reads the current folder on a cycle; `0` disables it |
@@ -288,12 +383,22 @@ deletes them.
   describes your network. Use *Copy without credentials* when that matters.
 - **Local shell profiles are never shared**: their options are a command to
   execute, which is precisely what should not arrive through a clipboard.
+- **The grouped tab bar only applies to horizontal tabs.** With Tabby's tabs on
+  the left or right, the native vertical strip is kept.
+- **Group order is per machine.** Dragging group chips writes a local
+  `localStorage` entry; it does not reorder the folders in the sidebar and is
+  not part of the synced configuration.
+- **Tab-to-group attribution is snapshotted when a tab first appears.** Moving a
+  profile to another sidebar folder later does not move tabs that are already
+  open; new tabs use the new folder.
+- **Cross-group tab dragging is off by default.** Enable it in settings if tabs
+  should be allowed to change groups.
 
 ## 🛠️ Development
 
 ```bash
-git clone https://github.com/TooMuhtsh/tabby-better-sidebar
-cd tabby-better-sidebar
+git clone https://github.com/Hao-World/tabby-better-sidebar-mod
+cd tabby-better-sidebar-mod
 npm install --ignore-scripts   # avoids postinstall steps that build native code needlessly here
 npm run watch
 ```
@@ -302,7 +407,7 @@ Then, with Tabby closed, link the folder into Tabby's plugin directory. Do not
 use the `TABBY_PLUGINS` environment variable — it is broken on Windows:
 
 ```powershell
-New-Item -ItemType Junction -Path "$env:APPDATA\tabby\plugins\node_modules\tabby-better-sidebar" -Target "<path-to-this-folder>"
+New-Item -ItemType Junction -Path "$env:APPDATA\tabby\plugins\node_modules\tabby-better-sidebar-mod" -Target "<path-to-this-folder>"
 ```
 
 Restart Tabby completely after any rebuild — reloading the window is not enough,

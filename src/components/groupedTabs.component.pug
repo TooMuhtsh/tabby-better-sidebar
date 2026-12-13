@@ -1,0 +1,135 @@
+//- 全屏隐藏原生工具栏时保留切换入口。
+button.sp-sidebar-toggle(
+    type='button',
+    (click)='sidebarVisibility.toggle()',
+    [title]="'Show or hide the sidebar (Better Sidebar)' | translate",
+    [attr.aria-label]="'Show or hide the sidebar (Better Sidebar)' | translate",
+    [attr.aria-expanded]='!sidebarVisibility.hidden'
+)
+    svg.sidebar-plus-toggle-icon(viewBox='0 0 24 24', aria-hidden='true', focusable='false')
+        rect(x='3', y='4', width='18', height='16', rx='2')
+        g.sidebar-plus-icon-panel
+            rect.sidebar-plus-icon-pane(x='4', y='5', width='5', height='14', rx='1')
+        path(d='M9 4v16')
+
+//- 每个文件夹对应一个分组，无文件夹的标签归入 Ungrouped。
+.sp-tab-groups(
+    cdkDropList,
+    cdkDropListOrientation='horizontal',
+    role='tablist',
+    aria-label='Terminal tabs',
+    (wheel)='onWheel($event)',
+    (cdkDropListDropped)='onGroupDrop($event)'
+)
+    .sp-tab-group(
+        *ngFor='let group of groups; trackBy: trackGroup',
+        cdkDrag,
+        cdkDragLockAxis='x',
+        cdkDragBoundary='.sp-tab-groups',
+        [cdkDragDisabled]='closingGroupIds.has(group.id)',
+        [cdkDragData]='group.id',
+        (cdkDragStarted)='onGroupDragStarted()',
+        (cdkDragEnded)='onGroupDragEnded()',
+        [class.sp-collapsed]='group.collapsed',
+        [class.sp-ungrouped]='group.id === ungroupedId',
+        [attr.data-group-id]='group.id',
+        [style.--sp-group-color]='group.color ?? "transparent"',
+        [style.--sp-group-foreground]='group.foreground'
+    )
+        .sp-tab-group-line(*ngIf='group.color && !group.collapsed', aria-hidden='true')
+        .sp-tab-group-label
+            button.sp-tab-group-header(
+                type='button',
+                cdkDragHandle,
+                (click)='toggleGroup(group, $event)',
+                (keydown)='onGroupHeaderKeyDown($event, group)',
+                [attr.aria-expanded]='!group.collapsed',
+                [attr.aria-controls]="'sp-group-' + group.id",
+                [title]='group.name',
+                [attr.aria-label]="group.name + ', ' + group.tabs.length + ' tabs'"
+            )
+                span.sp-tab-group-name {{ group.name }}
+            button.sp-tab-group-close(
+                type='button',
+                [disabled]='closingGroupIds.has(group.id)',
+                [attr.aria-label]="'Close group (all tabs)' | translate",
+                [title]="'Close group (all tabs)' | translate",
+                (mousedown)='$event.stopPropagation()',
+                (dblclick)='$event.stopPropagation()',
+                (keydown)='$event.stopPropagation()',
+                (click)='onGroupClose($event, group)'
+            )
+                svg(viewBox='0 0 16 16', aria-hidden='true', focusable='false')
+                    path(d='M4 4l8 8M12 4l-8 8', fill='none', stroke='currentColor', stroke-width='1.8', stroke-linecap='round')
+
+        .sp-tab-group-tabs(
+            *ngIf='!group.collapsed',
+            cdkDropList,
+            cdkDropListOrientation='horizontal',
+            [id]="'sp-group-' + group.id",
+            [cdkDropListConnectedTo]='connectedGroupListIds(group.id)',
+            [cdkDropListEnterPredicate]='canEnterTabGroup',
+            [cdkDropListData]='group.id',
+            role='group',
+            [attr.aria-label]='group.name',
+            (cdkDropListDropped)='onTabDrop($event)'
+        )
+            .sp-tab(
+                *ngFor='let tab of group.tabs; trackBy: trackTab',
+                cdkDrag,
+                cdkDragLockAxis='x',
+                [cdkDragBoundary]='allowCrossGroupDrag ? ".sp-tab-groups" : ".sp-tab-group-tabs"',
+                [cdkDragData]='{ tab: tab, groupId: group.id }',
+                (cdkDragStarted)='onTabDragStarted()',
+                (cdkDragEnded)='onTabDragEnded()',
+                [class.active]='tab === app.activeTab',
+                [style.--sp-group-color]='group.color ?? "transparent"',
+                [attr.role]="'tab'",
+                [attr.aria-selected]='tab === app.activeTab',
+                [attr.tabindex]="tab === app.activeTab ? 0 : -1",
+                [attr.aria-label]='tab.customTitle || tab.title',
+                [attr.data-tab-index]='indexOf(tab)',
+                (click)='app.selectTab(tab)',
+                (keydown)='onTabKeyDown($event, group, tab)',
+                (mouseup)='onTabMouseUp($event, tab)',
+                (dblclick)='onTabDoubleClick($event, tab)',
+                (contextmenu)='onTabContextMenu($event, tab)',
+                (mouseenter)='onTabMouseEnter($event, tab)',
+                (mouseleave)='onTabMouseLeave()',
+                (mousedown)='onTabMouseDown($event, tab)'
+            )
+                .sp-colorbar(*ngIf='tab.color != null', [style.background-color]='tab.color')
+                ng-container(*ngIf='tabState(tab) as state')
+                    .sp-progressbar(*ngIf='state.progress !== null', [style.width.%]='state.progress')
+                    .sp-activity(*ngIf='state.activity')
+                .sp-index(*ngIf='!config.store.terminal.hideTabIndex') {{ indexOf(tab) + 1 }}
+                .sp-icon-slot(*ngIf='showProfileIcon(tab)')
+                    profile-icon(
+                        [icon]='tab.icon',
+                        [color]='tab.color ?? undefined'
+                    )
+                .sp-pin(*ngIf='tab.pinned')
+                    i.fas.fa-thumbtack
+                .sp-name {{ tab.customTitle || tab.title }}
+                button.sp-close(
+                    *ngIf='canCloseTab(tab)',
+                    type='button',
+                    [attr.tabindex]='tab === app.activeTab ? 0 : -1',
+                    [attr.aria-label]="'Close tab' | translate",
+                    [title]="'Close tab' | translate",
+                    (mousedown)='$event.stopPropagation()',
+                    (dblclick)='$event.stopPropagation()',
+                    (keydown)='$event.stopPropagation()',
+                    (click)='onTabClose($event, tab)'
+                )
+                    svg(viewBox='0 0 16 16', aria-hidden='true', focusable='false')
+                        path(d='M4 4l8 8M12 4l-8 8', fill='none', stroke='currentColor', stroke-width='1.8', stroke-linecap='round')
+
+//- 完整标题悬浮卡片，固定定位以避开标签栏的滚动裁剪。
+.sp-tab-tooltip(
+    *ngIf='tooltipTab as tab',
+    [style.left.px]='tooltipX',
+    [style.top.px]='tooltipY'
+)
+    .sp-tab-tooltip-title {{ tab.customTitle || tab.title }}
+    .sp-tab-tooltip-meta Tab {{ indexOf(tab) + 1 }}

@@ -1,7 +1,7 @@
 {
-  "name": "tabby-better-sidebar",
-  "version": "1.0.11",
-  "description": "Enhanced connection sidebar for Tabby: a contextual SFTP browser inside the sidebar itself, pinned favorites, live connection status, active sessions, workspaces, SSH tunnels, drag & drop (including dragging remote files out to the OS), a transfer manager, and a custom icon picker.",
+  "name": "tabby-better-sidebar-mod",
+  "version": "1.1.5",
+  "description": "Enhanced connection sidebar for Tabby with a folder-grouped, color-coded tab bar (Chrome/Termius-inspired), plus SFTP browser, pinned favorites, live status, workspaces, SSH tunnels and more.",
   "keywords": [
     "tabby-plugin",
     "tabby",
@@ -31,17 +31,20 @@
     "notes",
     "transfer-manager",
     "connection-status",
-    "better-tabby"
+    "better-tabby",
+    "tab-groups",
+    "tab-bar",
+    "tab-management"
   ],
   "main": "dist/index.js",
   "typings": "dist/src/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TooMuhtsh/tabby-better-sidebar.git"
+    "url": "https://github.com/Hao-World/tabby-better-sidebar-mod.git"
   },
-  "homepage": "https://github.com/TooMuhtsh/tabby-better-sidebar#readme",
+  "homepage": "https://github.com/Hao-World/tabby-better-sidebar-mod#readme",
   "bugs": {
-    "url": "https://github.com/TooMuhtsh/tabby-better-sidebar/issues"
+    "url": "https://github.com/Hao-World/tabby-better-sidebar-mod/issues"
   },
   "scripts": {
     "build": "webpack --progress --color",
@@ -57,7 +60,7 @@
     "THIRD-PARTY-NOTICES.md",
     "CHANGELOG.md"
   ],
-  "author": "TooMuhtsh",
+  "author": "HaoWorld",
   "license": "MIT",
   "devDependencies": {
     "@angular/animations": "^15.0.0",

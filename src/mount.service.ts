@@ -3,6 +3,7 @@ import { ApplicationRef, ComponentRef, EnvironmentInjector, Injectable, createCo
 import { AppService, ConfigService, NotificationsService } from 'tabby-core'
 import { SidebarPlusTreeComponent } from './components/sidebarTree.component'
 import { SidebarPlusSftpDockComponent } from './components/sftpDock.component'
+import { SidebarPlusGroupedTabsService } from './groupedTabs.service'
 import { checkHost, hostSupports } from './hostCompat'
 import { SidebarPlusI18nService } from './i18n'
 import { SidebarPlusSftpPanelCacheService } from './sftpPanelCache.service'
@@ -37,6 +38,7 @@ export class SidebarPlusMountService {
         private appRef: ApplicationRef,
         private environmentInjector: EnvironmentInjector,
         private app: AppService,
+        private groupedTabs: SidebarPlusGroupedTabsService,
         private config: ConfigService,
         private notifications: NotificationsService,
         private i18n: SidebarPlusI18nService,
@@ -95,6 +97,7 @@ export class SidebarPlusMountService {
             this.unmount()
         }
         const sp = this.config.store.sidebarPlus
+        this.groupedTabs.sync(enabled)
         const sftpOn = enabled && (sp?.showSftp ?? true) && hostSupports('sftp-panel')
         this.syncDock(sftpOn && this.sftpView.inDock)
         // The SFTP browsers outlive their host (sidebar or dock) so that a

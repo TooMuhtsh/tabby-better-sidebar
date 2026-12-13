@@ -1,0 +1,453 @@
+// 全局加载：纯色组名、连续分组色线和抬起的活动标签沿用 Chrome 的布局。
+sidebar-plus-grouped-tabs {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    -webkit-app-region: no-drag;
+
+    > .sp-sidebar-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        padding: 0;
+        border: 0;
+        background-color: var(--theme-bg-more-2);
+        color: inherit;
+        cursor: pointer;
+
+        > svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        &:hover {
+            background-color: var(--theme-secondary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--theme-primary);
+            outline-offset: -2px;
+        }
+    }
+
+    // 全屏隐藏原生标签栏时，直接占据内容区的一行。
+    &.sp-fullscreen-tabs {
+        flex: 0 0 var(--tabs-height, 38px);
+        height: var(--tabs-height, 38px);
+        width: 100%;
+
+        > .sp-sidebar-toggle {
+            display: inline-flex;
+        }
+    }
+}
+
+.sp-tab-groups {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    height: 100%;
+    gap: 6px;
+    padding: 0 4px;
+    scroll-padding-inline: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    // 隐藏滚动条，仍可用滚轮横向浏览。
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        height: 0;
+        width: 0;
+    }
+}
+
+.sp-tab-group {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    flex: 0 0 auto;
+    height: 100%;
+    min-height: 36px;
+    min-width: 0;
+}
+
+// 色线只在展开时显示，活动标签的底色遮住自身下方的线段。
+.sp-tab-group-line {
+    position: absolute;
+    left: 4px;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--sp-group-color);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+// 组名负责展开/收起和拖动，关闭按钮独立放置，避免嵌套按钮。
+.sp-tab-group-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-end;
+    flex: none;
+    height: 22px;
+    // 与 32px 标签内容区的中心对齐，计入标签顶部的 2px 边框。
+    margin: 0 6px 4px 4px;
+    border-radius: 5px;
+    background: var(--sp-group-color);
+    color: var(--sp-group-foreground);
+    z-index: 1;
+    transition: background 150ms ease-out;
+
+    &:hover {
+        background: color-mix(in srgb, var(--sp-group-color) 88%, #fff);
+    }
+}
+
+.sp-tab-group-header {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 4px 0 8px;
+    appearance: none;
+    border: 0 !important;
+    border-radius: inherit;
+    outline: none;
+    box-shadow: none !important;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+
+    &:focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--sp-group-color);
+        outline-offset: 2px;
+    }
+
+    &:active {
+        background: color-mix(in srgb, var(--sp-group-color) 88%, #000);
+    }
+}
+
+.sp-tab-group.sp-collapsed .sp-tab-group-label {
+    margin-right: 4px;
+}
+
+.sp-tab-group-name {
+    flex: none;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.sp-tab-group-tabs {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    flex: 0 0 auto;
+    height: 100%;
+    min-width: 0;
+    z-index: 1;
+}
+
+// 普通标签保持安静，只有活动标签显示分组轮廓并衔接内容区。
+.sp-tab {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 8px;
+    height: 32px;
+    min-width: 120px;
+    max-width: 256px;
+    padding: 0 8px 0 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background: transparent;
+    color: var(--theme-fg-more-2);
+    cursor: pointer;
+    user-select: none;
+    transition: background 150ms ease-out, color 150ms ease-out;
+
+    &:hover {
+        background: color-mix(in srgb, var(--theme-fg) 8%, transparent);
+        color: var(--theme-fg);
+    }
+
+    &.active {
+        border-color: var(--sp-group-color);
+        background: var(--body-bg, var(--theme-bg));
+        color: var(--theme-fg);
+        z-index: 2;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--sp-group-color, var(--theme-fg));
+        outline-offset: -4px;
+    }
+
+    .sp-colorbar,
+    .sp-progressbar,
+    .sp-activity {
+        position: absolute;
+    }
+
+    .sp-colorbar {
+        left: 8px;
+        right: 8px;
+        bottom: 2px;
+        height: 2px;
+        border-radius: 1px;
+        z-index: 1;
+    }
+
+    .sp-progressbar {
+        left: 8px;
+        top: 2px;
+        height: 2px;
+        border-radius: 1px;
+        z-index: 1;
+        background: var(--bs-blue);
+        transition: 0.25s width;
+    }
+
+    .sp-activity {
+        // 活动提示使用分组色圆点，避免白色底线干扰分组色线。
+        top: 4px;
+        left: 4px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--sp-group-color);
+        pointer-events: none;
+    }
+
+    &.active .sp-activity {
+        display: none;
+    }
+
+    .sp-index {
+        flex: none;
+        color: var(--bs-body-color);
+        opacity: 0.4;
+        font-size: 11px;
+        font-weight: bold;
+        align-self: center;
+    }
+
+    .sp-pin {
+        display: flex;
+        align-items: center;
+        flex: none;
+        font-size: 11px;
+        opacity: 0.8;
+    }
+
+    .sp-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 12px;
+        line-height: 1;
+    }
+}
+
+// 分隔线仅用于相邻的普通标签，悬停与活动标签两侧不画线。
+.sp-tab + .sp-tab::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--theme-fg-less-2);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.sp-tab:is(.active, :hover, :focus-within)::before,
+.sp-tab:is(.active, :hover, :focus-within) + .sp-tab::before {
+    opacity: 0;
+}
+
+.sp-ungrouped .sp-tab:focus-visible {
+    outline-color: var(--theme-fg);
+}
+
+// 图标独立占位，关闭按钮常驻右侧，悬停时保持布局稳定。
+.sp-icon-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+
+    profile-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+        line-height: 1;
+
+        .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}
+
+.sp-tab .sp-close,
+.sp-tab-group-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    appearance: none;
+    border: 0 !important;
+    border-radius: 50%;
+    outline: none;
+    box-shadow: none !important;
+    background: transparent;
+    color: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 150ms ease-out;
+
+    svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+        pointer-events: none;
+    }
+
+    &:hover {
+        background: color-mix(in srgb, var(--theme-fg) 16%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+    }
+}
+
+.sp-tab .sp-close {
+    width: 24px;
+    height: 24px;
+}
+
+.sp-tab-group-close {
+    margin-right: 2px;
+}
+
+.sp-tab-group-close:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+// 拖动时保留清晰预览和占位，不使用模糊效果。
+.sp-tab.cdk-drag-preview {
+    background: var(--theme-bg-more);
+    color: var(--theme-fg);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    opacity: 0.9;
+}
+
+.sp-tab.cdk-drag-placeholder {
+    opacity: 0.2;
+}
+
+.sp-tab-group.cdk-drag-preview {
+    min-height: 0;
+    border-radius: 8px;
+    background: var(--theme-bg-more);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.sp-tab-group.cdk-drag-placeholder {
+    opacity: 0.25;
+}
+
+.sp-tab-groups.cdk-drop-list-dragging .sp-tab-group:not(.cdk-drag-placeholder) {
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.sp-tab.cdk-drag-animating,
+.sp-tab-group-tabs.cdk-drop-list-dragging .sp-tab:not(.cdk-drag-placeholder) {
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+// 标签悬浮卡片。
+.sp-tab-tooltip {
+    position: fixed;
+    z-index: 10000;
+    transform: translateX(-50%);
+    max-width: 420px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--theme-bg-more);
+    color: var(--theme-fg);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-tab,
+    .sp-tab-group-header,
+    .sp-tab-group-label,
+    .sp-tab-group-close,
+    .sp-tab .sp-close,
+    .sp-tab.cdk-drag-animating,
+    .sp-tab-group-tabs.cdk-drop-list-dragging .sp-tab:not(.cdk-drag-placeholder),
+    .sp-tab-groups.cdk-drop-list-dragging .sp-tab-group:not(.cdk-drag-placeholder) {
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+    }
+}
+
+.sp-tab-tooltip-title {
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.sp-tab-tooltip-meta {
+    margin-top: 3px;
+    font-size: 11px;
+    opacity: 0.65;
+}

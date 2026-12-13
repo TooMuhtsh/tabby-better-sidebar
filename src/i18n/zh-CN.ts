@@ -747,6 +747,20 @@ const zh_CN: Record<string, string> = {
 
     'Some changes may already be saved; check the destination.': '部分更改可能已保存；请检查目标文件夹。',
 
+    // settingsTab.component.ts — grouped tab bar
+    'Close tab': '关闭标签页',
+    'Close group (all tabs)': '关闭分组（所有标签页）',
+    'Enable the plugin tab bar': '启用插件 Tab 栏',
+    'Applies when tabs are at the top or bottom.': '仅在标签位于顶部或底部时生效。',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': '默认开启，关闭后恢复 Tabby 原生标签栏。',
+    'Allow dragging tabs between groups': '允许把标签拖到其他分组',
+    'Off keeps a tab inside its own group.': '关闭时标签只能在所属分组内排序。',
+    'On: dropping a tab on another group changes its folder attribution.': '打开后，把标签拖到其他分组会改变它的文件夹归属。',
+    // sidebarTree.component.ts — folder color menu
+    'Change the color...': '修改颜色…',
+    'Folder color': '文件夹颜色',
+    'Custom color': '自定义颜色',
+
 }
 
 export default zh_CN

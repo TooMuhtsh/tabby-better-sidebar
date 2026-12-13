@@ -256,6 +256,13 @@ export class SidebarPlusConfigProvider extends ConfigProvider {
             showSftp: true,
             showTransfers: true,
             showWorkspaces: true,
+            // Tab 功能默认开启，关闭后恢复原生标签栏并保留已打开的会话。
+            // 顶部/底部标签栏按侧边栏文件夹分组：每个文件夹一个彩色标题，
+            // 组内标签可以展开/收起。左侧/右侧纵向标签栏保持 Tabby 原生样式。
+            groupTabsByFolder: true,
+            // 拖动标签的默认规则：关闭时只能在所属分组内排序；打开后才允许
+            // 把标签拖进别的分组（改变归属）。
+            groupTabsCrossGroupDrag: false,
             // How `.workspace-bar` itself is shown once showWorkspaces is on:
             // 'tabs' is the original flex-wrap strip (wraps onto more rows as
             // workspaces pile up); 'dropdown' swaps it for a single-line

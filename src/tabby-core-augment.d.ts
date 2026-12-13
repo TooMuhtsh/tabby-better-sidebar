@@ -17,6 +17,18 @@ declare module 'tabby-core' {
         ): PartialProfileGroup<T>[]
     }
 
+    // Present in the installed app (1.0.238) but missing from the npm typings.
+    interface AppService {
+        moveTabToIndex (tab: BaseTabComponent, index: number): void
+        closeTab (tab: BaseTabComponent, checkCanClose?: boolean, ignorePinned?: boolean): Promise<void>
+    }
+
+    // 本机 Tabby 已提供固定标签状态，npm 发布的类型声明尚未包含。
+    interface BaseTabComponent {
+        pinned: boolean
+        readonly effectivelyPinned: boolean
+    }
+
     // Both take a path the npm typings know nothing about, and both skip their
     // file dialog entirely when it is supplied — which is what makes them
     // usable for a transfer to a path we chose ourselves (piège #48). Declared

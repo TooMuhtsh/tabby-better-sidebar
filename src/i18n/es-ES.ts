@@ -748,6 +748,20 @@ const es_ES: Record<string, string> = {
 
     'Some changes may already be saved; check the destination.': 'Es posible que algunos cambios ya se hayan guardado; comprueba la carpeta de destino.',
 
+    // settingsTab.component.ts — grouped tab bar
+    'Close tab': 'Cerrar pestaña',
+    'Close group (all tabs)': 'Cerrar grupo (todas las pestañas)',
+    'Enable the plugin tab bar': 'Activar la barra de pestañas del complemento',
+    'Applies when tabs are at the top or bottom.': 'Se aplica cuando las pestañas están arriba o abajo.',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': 'Activada por defecto; desactívala para restaurar la barra de pestañas nativa de Tabby.',
+    'Allow dragging tabs between groups': 'Permitir arrastrar pestañas entre grupos',
+    'Off keeps a tab inside its own group.': 'Desactivado, una pestaña solo se reordena dentro de su grupo.',
+    'On: dropping a tab on another group changes its folder attribution.': 'Activado, soltar una pestaña en otro grupo cambia su carpeta de origen.',
+    // sidebarTree.component.ts — folder color menu
+    'Change the color...': 'Cambiar el color…',
+    'Folder color': 'Color de la carpeta',
+    'Custom color': 'Color personalizado',
+
 }
 
 export default es_ES

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core'
 import { Subject } from 'rxjs'
 
 /**
- * Whether the sidebar is shown or tucked away by the toggle hotkey (#12).
+ * Whether the sidebar is shown or tucked away by its buttons or toggle hotkey (#12).
  *
  * Hiding is *not* switching the plugin off. `sidebarPlus.enabled` unmounts the
  * component: the cached SFTP panels are destroyed with it, and each remount

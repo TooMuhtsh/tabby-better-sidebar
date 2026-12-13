@@ -173,8 +173,8 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
     /** Shown in the footer bar next to the plugin name. */
     readonly pluginVersion = PLUGIN_VERSION
     /** Footer links. Constants rather than template literals: the template must not compute (piège #54). */
-    readonly repositoryUrl = 'https://github.com/TooMuhtsh/tabby-better-sidebar'
-    readonly authorUrl = 'https://github.com/TooMuhtsh?tab=repositories'
+    readonly repositoryUrl = 'https://github.com/Hao-World/tabby-better-sidebar-mod'
+    readonly authorUrl = 'https://github.com/Hao-World'
     profileGroups: PartialProfileGroup<ProfileGroup>[] = []
     /** What the template renders: `baseRootGroups`, narrowed to the open profiles while the "Actifs" tab is on — see setRootGroups(). */
     rootGroups: PartialProfileGroup<ProfileGroup>[] = []
@@ -448,7 +448,8 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
     contextMenuY = 0
     contextMenuMode:
         'menu'|'createGroup'|'createProfile'|'confirmDeleteProfile'|'rename'|
-        'workspaceMenu'|'createWorkspace'|'renameWorkspace'|'confirmDeleteWorkspace'|'workspaceColor'
+        'workspaceMenu'|'createWorkspace'|'renameWorkspace'|'confirmDeleteWorkspace'|'workspaceColor'|
+        'groupColor'
         = 'menu'
     /** Set whenever a context menu/popup opens or switches mode — checked once in ngAfterViewChecked() to clamp it back on-screen after Angular renders it at its real size. */
     private menuPositionDirty = false
@@ -552,6 +553,10 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
 
     get isWorkspaceColorMode (): boolean {
         return this.contextMenuMode === 'workspaceColor'
+    }
+
+    get isGroupColorMode (): boolean {
+        return this.contextMenuMode === 'groupColor'
     }
 
     constructor (
@@ -2311,8 +2316,12 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
         window.localStorage.sidebarPlusTreeWidth = this.panelWidth.toString()
     }
 
+    hideSidebar (): void {
+        this.visibility.setHidden(true)
+    }
+
     /**
-     * Hidden by the toggle hotkey — taken off the screen, not unmounted. The
+     * Hidden by the toggle button or hotkey — taken off the screen, not unmounted. The
      * attribute alone would lose to the tag's own `display: flex`, hence the
      * matching `[hidden]` rule in the stylesheet.
      */
@@ -5181,14 +5190,13 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
         '#ffd500': 'Jaune',
     }
 
-    get workspaceColors (): { name: string, value: string }[] {
-        return TAB_COLORS
-            .filter(c => c.value !== null)
-            .map(c => ({
-                name: SidebarPlusTreeComponent.WORKSPACE_COLOR_NAMES[c.value as string] ?? c.name,
-                value: c.value as string,
-            }))
-    }
+    // 保持色块对象稳定，避免鼠标按下后的变更检测重建节点、丢失 click。
+    readonly workspaceColors: { name: string, value: string }[] = TAB_COLORS
+        .filter(c => c.value !== null)
+        .map(c => ({
+            name: SidebarPlusTreeComponent.WORKSPACE_COLOR_NAMES[c.value as string] ?? c.name,
+            value: c.value as string,
+        }))
 
     openWorkspaceColorPicker (): void {
         this.contextMenuMode = 'workspaceColor'
@@ -5227,6 +5235,46 @@ export class SidebarPlusTreeComponent implements OnInit, OnDestroy, AfterViewChe
         this.config.store.sidebarPlus.workspaces = workspaces
         await this.config.save()
         this.closeContextMenu()
+    }
+
+    /**
+     * 文件夹颜色：分组标签栏用这个颜色区分不同文件夹。
+     * 与 workspaceColor 共用同一套色板，但写的是 Tabby 自己的 ProfileGroup.color。
+     */
+    openGroupColorPicker (): void {
+        this.contextMenuMode = 'groupColor'
+        this.menuPositionDirty = true
+    }
+
+    async applyGroupColor (color: string): Promise<void> {
+        const group = this.contextMenuGroup
+        if (!group) {
+            return
+        }
+        // 先给出即时反馈：关闭弹窗并更新树里的图标颜色，再落盘。
+        group.color = color
+        this.closeContextMenu()
+        // Minimal {id, color} only: writeProfileGroup() Object.assign()s the
+        // object onto the live config entry (piège #12).
+        await this.profilesService.writeProfileGroup({
+            id: group.id,
+            color,
+        } as PartialProfileGroup<ProfileGroup>)
+        await this.config.save()
+    }
+
+    async clearGroupColor (): Promise<void> {
+        const group = this.contextMenuGroup
+        if (!group) {
+            return
+        }
+        delete group.color
+        this.closeContextMenu()
+        const stored = this.config.store.groups?.find(g => g.id === group.id)
+        if (stored) {
+            delete stored.color
+        }
+        await this.config.save()
     }
 
     /**

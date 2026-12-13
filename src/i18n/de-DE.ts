@@ -748,6 +748,20 @@ const de_DE: Record<string, string> = {
 
     'Some changes may already be saved; check the destination.': 'Einige Änderungen wurden möglicherweise bereits gespeichert; bitte den Zielordner prüfen.',
 
+    // settingsTab.component.ts — grouped tab bar
+    'Close tab': 'Tab schließen',
+    'Close group (all tabs)': 'Gruppe schließen (alle Tabs)',
+    'Enable the plugin tab bar': 'Tab-Leiste des Plugins aktivieren',
+    'Applies when tabs are at the top or bottom.': 'Gilt, wenn die Tabs oben oder unten stehen.',
+    'Enabled by default; turn off to restore the native Tabby tab bar.': 'Standardmäßig aktiviert; zum Wiederherstellen der nativen Tabby-Tableiste ausschalten.',
+    'Allow dragging tabs between groups': 'Tabs zwischen Gruppen ziehen erlauben',
+    'Off keeps a tab inside its own group.': 'Aus: ein Tab lässt sich nur innerhalb seiner Gruppe umsortieren.',
+    'On: dropping a tab on another group changes its folder attribution.': 'Ein: ein Tab auf eine andere Gruppe zu ziehen ändert seine Ordnerzuordnung.',
+    // sidebarTree.component.ts — folder color menu
+    'Change the color...': 'Farbe ändern…',
+    'Folder color': 'Ordnerfarbe',
+    'Custom color': 'Eigene Farbe',
+
 }
 
 export default de_DE

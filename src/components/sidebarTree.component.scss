@@ -24,7 +24,7 @@ sidebar-plus-tree {
     border-right: 1px solid var(--theme-secondary);
 }
 
-// The toggle hotkey's hidden state (SidebarPlusVisibilityService). Needed
+// The toggle button/hotkey's hidden state (SidebarPlusVisibilityService). Needed
 // because the browser's own `[hidden] { display: none }` is a user-agent rule,
 // which any author rule wins over — the `display: flex` just above included.
 sidebar-plus-tree[hidden] {
@@ -70,6 +70,41 @@ sidebar-plus-tree input {
 sidebar-plus-tree .view-mode-bar {
     gap: .25rem;
     margin-bottom: .35rem;
+
+    .sidebar-plus-collapse-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 28px;
+        align-self: stretch;
+        padding: .15rem;
+        border: 1px solid var(--theme-secondary);
+        border-radius: .2rem;
+        background-color: var(--theme-bg-more-2);
+        color: inherit;
+        font-size: .75rem;
+        cursor: pointer;
+        -webkit-app-region: no-drag;
+
+        > svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        &:hover {
+            background-color: var(--theme-secondary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--theme-primary);
+            outline-offset: 2px;
+        }
+    }
 
     .view-mode-tab {
         display: inline-flex;
@@ -1015,8 +1050,10 @@ sidebar-plus-tree .grabber {
     margin-bottom: .4rem;
 
     .color-picker-item {
+        flex: none;
         width: 22px;
         height: 22px;
+        padding: 0;
         border-radius: 50%;
         cursor: pointer;
         border: 2px solid transparent;
@@ -1028,6 +1065,11 @@ sidebar-plus-tree .grabber {
 
         &:hover {
             border-color: var(--theme-secondary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--theme-primary);
+            outline-offset: 2px;
         }
 
         &.active {

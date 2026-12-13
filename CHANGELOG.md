@@ -1,7 +1,48 @@
 # Changelog
 
-All notable changes to `tabby-better-sidebar` are documented here, one entry
-per npm release. Dates are the npm publication dates.
+All notable changes to `tabby-better-sidebar-mod` are documented here, one
+entry per npm release. Older upstream entries are retained below.
+
+## 1.1.5 (2026-12-09)
+
+- **Fixed**: the sidebar toggle icon keeps its divider visible while collapsed
+  and animates the sidebar panel when toggled.
+- **Added**: collapse and restore the sidebar from the sidebar header, the
+  toolbar, or the grouped tab bar in fullscreen. The existing `Alt+B` shortcut
+  uses the same visibility state.
+- **Fixed**: translated the grouped tab bar's close-tab accessibility label in
+  the supported locales.
+
+## 1.1.4 (2026-12-09)
+
+- **Added**: collapse and restore the sidebar from the sidebar header, the
+  toolbar, or the grouped tab bar in fullscreen. The existing `Alt+B` shortcut
+  uses the same visibility state.
+- **Fixed**: translated the grouped tab bar's close-tab accessibility label in
+  the supported locales.
+
+## 1.1.3 (2026-12-07)
+
+- **Fixed**: folder preset colors now respond reliably to clicks, using stable
+  swatch objects and accessible buttons.
+- **Fixed**: the grouped tab bar is mounted after the host renders and survives
+  entering and leaving macOS fullscreen, keeping tab assignments. Native tabs
+  remain visible until the replacement has rendered.
+- **Changed**: default OS terminals, Settings and other tabs without a folder
+  have a visible gray **Ungrouped** group.
+- **Changed**: profile icons stay on the left and close buttons remain visible
+  on the right. Spacing, icon sizes, title truncation and vertical text
+  alignment now follow the grouped layout more closely.
+- **Changed**: inactive-tab activity appears as a small dot in the group color
+  instead of a white underline.
+- **Changed**: the existing `groupTabsByFolder` switch is labeled **Enable the
+  plugin tab bar** in General settings, remains enabled by default and groups
+  its cross-group dragging option underneath. Disabling it restores native
+  tabs while keeping open sessions.
+- **Refactored**: isolated tab mounting and fullscreen observation in a
+  dedicated service; disabling the feature releases its observer,
+  subscriptions, queued refreshes and animation frames. Mouse and keyboard
+  tab reordering share one implementation.
 
 ## 1.0.11 (2026-11-17)
 

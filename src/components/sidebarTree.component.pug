@@ -33,6 +33,19 @@
             .fa.fa-fw.fas.fa-folder-open.me-1
             span SFTP
 
+        button.sidebar-plus-collapse-button(
+            type='button',
+            (click)='hideSidebar()',
+            [title]="'Show or hide the sidebar (Better Sidebar)' | translate",
+            [attr.aria-label]="'Show or hide the sidebar (Better Sidebar)' | translate",
+            aria-expanded='true'
+        )
+            svg.sidebar-plus-toggle-icon(viewBox='0 0 24 24', aria-hidden='true', focusable='false')
+                rect(x='3', y='4', width='18', height='16', rx='2')
+                g.sidebar-plus-icon-panel
+                    rect.sidebar-plus-icon-pane(x='4', y='5', width='5', height='14', rx='1')
+                path(d='M9 4v16')
+
     //- Hidden outright when nothing is connected rather than shown empty: a
     //- permanently visible "aucune session" header would cost a line of the
     //- tree for no information. Stays visible in SFTP mode too — an open
@@ -616,6 +629,9 @@
     a.group-context-menu-item((click)='openIconPicker()', href='#')
         .fa.fa-fw.fas.fa-icons.me-2
         | {{ 'Change the icon...' | translate }}
+    a.group-context-menu-item((click)='openGroupColorPicker()', href='#')
+        .fa.fa-fw.fas.fa-palette.me-2
+        | {{ 'Change the color...' | translate }}
     //- Move and copy without dragging (PR #21). Here rather than at the top of
     //- the menu, which the submenus exist to keep short.
     a.group-context-menu-item((click)='openFolderTransfer("move")', href='#')
@@ -976,14 +992,51 @@
         href='#'
     ) {{ 'Remove the color' | translate }}
     .color-picker-grid
-        a.color-picker-item(
+        button.color-picker-item(
             *ngFor='let c of workspaceColors',
+            type='button',
             [class.active]='contextMenuWorkspace.color === c.value',
             [style.background-color]='c.value',
             (click)='applyWorkspaceColor(c.value)',
             [title]='c.name',
-            href='#'
+            [attr.aria-label]='c.name',
+            [attr.aria-pressed]='contextMenuWorkspace.color === c.value'
         )
+
+.create-popup(
+    *ngIf='isGroupColorMode && contextMenuGroup',
+    [style.left.px]='contextMenuX',
+    [style.top.px]='contextMenuY',
+    (click)='$event.stopPropagation()'
+)
+    .icon-picker-header
+        span {{ 'Folder color' | translate }}
+        a.icon-picker-close((click)='closeContextMenu()', href='#') ×
+    a.small.d-block.mb-1(
+        *ngIf='contextMenuGroup.color',
+        (click)='clearGroupColor()',
+        href='#'
+    ) {{ 'Remove the color' | translate }}
+    .color-picker-grid
+        button.color-picker-item(
+            *ngFor='let c of workspaceColors',
+            type='button',
+            [class.active]='contextMenuGroup.color === c.value',
+            [style.background-color]='c.value',
+            (click)='applyGroupColor(c.value)',
+            [title]='c.name',
+            [attr.aria-label]='c.name',
+            [attr.aria-pressed]='contextMenuGroup.color === c.value'
+        )
+    .d-flex.align-items-center.gap-2.mt-2
+        input.form-control.form-control-sm(
+            type='color',
+            style='width: 42px; height: 28px; padding: 0',
+            [value]='contextMenuGroup.color ?? "#5cb85c"',
+            (change)='applyGroupColor($event.target.value)',
+            [title]="'Custom color' | translate"
+        )
+        span.small {{ 'Custom color' | translate }}
 
 .create-popup(
     *ngIf='isConfirmDeleteWorkspaceMode && contextMenuWorkspace',
@@ -1020,7 +1073,7 @@
             (click)='openExternalLink(authorUrl, $event)',
             [title]="'Open the author profile on GitHub' | translate",
             href='#'
-        ) TooMuhtsh
+        ) HaoWorld
         span.footer-version v{{ pluginVersion }}
     a.sidebar-plus-gear(
         (click)='openPluginSettings()',

@@ -1,3 +1,46 @@
+// 分组标签栏挂载时，原生标签条让位给插件的 `sidebar-plus-grouped-tabs`。
+// 分组已经渲染后才隐藏原生标签，避免挂载中断时标签全部消失。
+// 左侧/右侧工具栏、传输菜单和窗口按钮仍在原来的位置。
+body.sidebar-plus-grouped-tabs .tab-bar > .tabs:has(+ sidebar-plus-grouped-tabs .sp-tab-group) {
+    display: none !important;
+}
+
+// 按钮保留在宿主工具栏，插件卸载时隐藏，重新启用后自动恢复。
+body:not(:has(sidebar-plus-tree)) .tab-bar .d-flex:has(> button > .sidebar-plus-toggle-icon) {
+    display: none !important;
+}
+
+// 宿主会给工具栏 SVG 设置固定尺寸和白色填充；侧栏图标使用清晰的线框。
+button.btn-tab-bar > svg.sidebar-plus-toggle-icon {
+    width: calc(22px * var(--spaciness, 1));
+    height: calc(22px * var(--spaciness, 1));
+    fill: none !important;
+    stroke: currentColor;
+    stroke-width: 1.9;
+}
+
+.sidebar-plus-toggle-icon .sidebar-plus-icon-pane {
+    fill: currentColor;
+    fill-opacity: .2;
+    stroke: none;
+}
+
+.sidebar-plus-toggle-icon .sidebar-plus-icon-panel {
+    transform-origin: 3px 12px;
+    transition: transform 180ms ease-in-out, opacity 180ms ease-in-out;
+}
+
+body:has(sidebar-plus-tree[hidden]) .sidebar-plus-toggle-icon .sidebar-plus-icon-panel {
+    transform: scaleX(.25);
+    opacity: .75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-plus-toggle-icon .sidebar-plus-icon-panel {
+        transition: none;
+    }
+}
+
 // Styles that reach into Tabby's own chrome rather than into this plugin's
 // components. Kept apart from every component stylesheet on purpose: what
 // touches the host application should be readable in one place, and removable
