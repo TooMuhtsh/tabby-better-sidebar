@@ -179,7 +179,7 @@ settings tab. Any other locale falls back to English.
 - In the search field, the arrows move through the results and
   <kbd>Enter</kbd> opens the highlighted one in a new tab;
   <kbd>Shift</kbd>+<kbd>Enter</kbd> opens it in a split of the active tab
-- <kbd>Alt</kbd>+<kbd>B</kbd> hides the sidebar and brings it back, without
+- <kbd>Alt</kbd>+<kbd>B</kbd> (<kbd>⌥</kbd>+<kbd>B</kbd> on macOS) hides the sidebar and brings it back, without
   closing anything — open SFTP views, the filter and the selection are still
   there. The binding can be changed in **Settings → Hotkeys**
 - A dedicated settings tab under Tabby's own settings (shared as **Better

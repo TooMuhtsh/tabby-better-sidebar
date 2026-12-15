@@ -1,4 +1,4 @@
-import { ConfigProvider } from 'tabby-core'
+import { ConfigProvider, Platform } from 'tabby-core'
 
 export interface SidebarWorkspace {
     id: string
@@ -99,6 +99,17 @@ export interface SidebarSnippetSettings {
 }
 
 export class SidebarPlusConfigProvider extends ConfigProvider {
+    // Tabby names the Option key '⌥' on macOS (altKeyName in tabby-core), so
+    // the 'Alt-B' below never matches a keystroke there. Merged over
+    // `defaults` by Tabby, arrays replaced whole.
+    platformDefaults = {
+        [Platform.macOS]: {
+            hotkeys: {
+                'sidebar-plus-toggle-sidebar': ['⌥-B'],
+            },
+        },
+    }
+
     defaults = {
         // Outside `sidebarPlus` on purpose: Tabby merges every provider's
         // defaults into one store, and hotkey bindings live in its own

@@ -3,6 +3,13 @@
 All notable changes to `tabby-better-sidebar` are documented here, one entry
 per npm release. Dates are the npm publication dates.
 
+## Unreleased
+
+- **Fixed**: on macOS, the default shortcut to show or hide the sidebar did
+  nothing. Tabby names the Option key ⌥ there, so the default `Alt-B` never
+  matched. The macOS default is now ⌥+B. A binding changed by hand in
+  Settings → Hotkeys is kept.
+
 ## 1.0.11 (2026-11-17)
 
 Several features below are adapted from the MIT fork of
