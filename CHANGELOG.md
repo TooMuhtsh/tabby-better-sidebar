@@ -5,6 +5,8 @@ per npm release. Dates are the npm publication dates.
 
 ## Unreleased
 
+- **Added**: a button in Tabby's right-hand toolbar, near Settings, shows or
+  hides the sidebar, like the keyboard shortcut.
 - **Fixed**: on macOS, the default shortcut to show or hide the sidebar did
   nothing. Tabby names the Option key ⌥ there, so the default `Alt-B` never
   matched. The macOS default is now ⌥+B. A binding changed by hand in
