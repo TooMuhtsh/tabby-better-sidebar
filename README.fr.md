@@ -197,9 +197,10 @@ l'anglais.
 - Dans le champ de recherche, les flèches parcourent les résultats et
   <kbd>Entrée</kbd> ouvre celui en surbrillance dans un nouvel onglet ;
   <kbd>Maj</kbd>+<kbd>Entrée</kbd> l'ouvre dans un écran partagé de l'onglet actif
-- <kbd>Alt</kbd>+<kbd>B</kbd> masque la sidebar et la fait revenir, sans rien
+- <kbd>Alt</kbd>+<kbd>B</kbd> (<kbd>⌥</kbd>+<kbd>B</kbd> sur macOS) masque la sidebar et la fait revenir, sans rien
   fermer — vues SFTP ouvertes, filtre et sélection sont toujours là. Le
-  raccourci se change dans **Paramètres → Raccourcis**
+  raccourci se change dans **Paramètres → Raccourcis**. Un bouton dans la barre
+  d'outils de droite de Tabby, près des Paramètres, fait la même chose
 - Un onglet de réglages dédié dans les paramètres de Tabby (partagé sous
   **Better Tabby** quand le plugin vault est également installé)
 
